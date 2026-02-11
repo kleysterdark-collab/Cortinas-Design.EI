@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortinas Designer Ei | Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,900&family=Inter:wght@300;400;600&display=swap');
+        
+        :root { --glass: rgba(255, 255, 255, 0.2); --brand: #1b4d4a; }
+        body { font-family: 'Inter', sans-serif; background-color: #fff; color: #1a1a1a; overflow-x: hidden; }
+        
+        .glass { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .hero-title { font-family: 'Playfair Display', serif; font-weight: 900; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #video-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; object-fit: cover; z-index: -1; }
+        
+        /* BOTÃO WHATSAPP GLASSMORPHISM & FUNCIONAL */
+        .whatsapp-float { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            z-index: 9999; 
+            background: rgba(37, 211, 102, 0.3); /* Glass verde */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            color: #1a1a1a;
+            padding: 12px 22px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover { transform: scale(1.05); background: rgba(37, 211, 102, 0.5); }
+        .whatsapp-float i { color: #25d366; font-size: 1.5rem; }
+        
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .footer-brand { background-color: var(--brand); color: white; }
+
+        .reveal { 
+            position: relative; 
+            opacity: 0; 
+            transform: translateY(40px); 
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+            visibility: hidden;
+        }
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+            visibility: visible;
+        }
+        
+        .benefit-card { transition: all 0.4s; border: 1px solid transparent; }
+        .benefit-card:hover { transform: translateY(-10px); border-color: var(--brand); background: white; }
+    </style>
+</head>
+<body>
+
+    <a href="https://api.whatsapp.com/send?phone=258846827774&text=Olá, vim do site, gostaria de solicitar o meu orçamento" 
+       target="_blank"
+       class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Solicitar Orçamento</span>
+    </a>
+
+    <nav class="fixed top-0 w-full glass z-50 py-4 px-8 flex justify-between items-center border-b border-white/10">
+        <div class="flex items-center cursor-pointer select-none" id="secret-reset">
+            <span class="font-bold tracking-tighter text-gray-900 uppercase">Cortinas Designer Ei</span>
+            <i class="fa-solid fa-circle-check text-blue-500 ml-2"></i>
+        </div>
+        <div class="hidden md:block text-[10px] font-bold tracking-[0.3em] opacity-50 uppercase">Kodyx OS 26 Luxury</div>
+    </nav>
+
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <video id="video-bg" autoplay muted loop playsinline></video>
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div id="upload-btn-container" class="absolute top-24 z-40" style="display: none;">
+            <label class="glass px-6 py-2 rounded-full text-white text-xs cursor-pointer border-white/20 hover:bg-white/40 transition-all">
+                <input type="file" id="videoInput" class="hidden" accept="video/*">
+                <i class="fa-solid fa-video mr-2"></i> Alterar Vídeo de Fundo
+            </label>
+        </div>
+
+        <div class="relative z-20 text-center text-white px-6 reveal active">
+            <h1 class="hero-title text-6xl md:text-[120px] leading-none mb-8">Qualidade e Perfeição</h1>
+            <div class="max-w-2xl mx-auto">
+                <p class="text-xl md:text-2xl italic font-light opacity-90 leading-relaxed border-l-4 border-white pl-6">
+                    Fabricamos e fornecemos cortinas e persianas sob medida. O detalhe que faltava no seu ambiente.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 bg-white px-8 reveal">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-[0.5em] text-gray-400 uppercase">Porquê escolher-nos</span>
+                <h2 class="text-5xl font-black italic mt-2">A Excelência em Cada Dobra</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="benefit-card p-10 rounded-[3rem] bg-zinc-50">
+                    <i class="fa-solid fa-ruler-combined text-4xl mb-6 text-[#1b4d4a]"></i>
+                    <h3 class="text-xl font-bold mb-4">Sob Medida</h3>
+                    <p class="text-gray-500 leading-relaxed">Cada janela é única. Criamos peças que se ajustam milimetricamente ao seu espaço, garantindo harmonia total.</p>
+                </div>
+                <div class="benefit-card p-10 rounded-[3rem] bg-zinc-50">
+                    <i class="fa-solid fa-gem text-4xl mb-6 text-[#1b4d4a]"></i>
+                    <h3 class="text-xl font-bold mb-4">Tecidos Premium</h3>
+                    <p class="text-gray-500 leading-relaxed">Trabalhamos com as melhores marquisetes e tecidos do mercado, unindo durabilidade e um toque de luxo.</p>
+                </div>
+                <div class="benefit-card p-10 rounded-[3rem] bg-zinc-50">
+                    <i class="fa-solid fa-truck-fast text-4xl mb-6 text-[#1b4d4a]"></i>
+                    <h3 class="text-xl font-bold mb-4">Montagem Profissional</h3>
+                    <p class="text-gray-500 leading-relaxed">Não apenas fabricamos; instalamos com perfeição em Maputo e arredores, cuidando de cada detalhe técnico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-zinc-50 reveal">
+        <div class="px-8 mb-10 flex items-center justify-between">
+            <h2 class="text-3xl font-black italic uppercase tracking-tighter">Coleções Exclusivas</h2>
+            <div class="h-[2px] flex-grow mx-8 bg-gray-200"></div>
+        </div>
+        <div id="circle-gallery" class="flex gap-8 overflow-x-auto px-8 pb-4 no-scrollbar"></div>
+    </section>
+
+    <section class="py-20 bg-white px-6 reveal">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+                <h2 class="text-4xl font-bold italic">O que dizem os clientes</h2>
+                <button onclick="toggleForm()" class="glass px-5 py-2.5 rounded-xl font-bold border-white/40 text-sm hover:bg-black hover:text-white transition-all">Deixar Depoimento</button>
+            </div>
+
+            <div id="dep-form" class="hidden glass p-10 rounded-[3rem] mb-12 border-2 border-white max-w-xl mx-auto shadow-xl">
+                <input type="text" id="u-name" placeholder="Seu Nome" class="w-full p-4 rounded-2xl mb-4 bg-white/80 outline-none border border-gray-100">
+                <textarea id="u-text" placeholder="Como foi a sua experiência com as nossas cortinas?" class="w-full p-4 rounded-2xl mb-4 h-32 bg-white/80 outline-none border border-gray-100"></textarea>
+                <div class="flex justify-between items-center">
+                    <div class="flex gap-2 text-xl" id="star-rank">
+                        <i class="fas fa-star cursor-pointer text-yellow-500" onclick="setRating(1)"></i>
+                        <i class="fas fa-star cursor-pointer text-yellow-500" onclick="setRating(2)"></i>
+                        <i class="fas fa-star cursor-pointer text-yellow-500" onclick="setRating(3)"></i>
+                        <i class="fas fa-star cursor-pointer text-yellow-500" onclick="setRating(4)"></i>
+                        <i class="fas fa-star cursor-pointer text-yellow-500" onclick="setRating(5)"></i>
+                    </div>
+                    <button onclick="saveFeed()" class="bg-black text-white px-10 py-3 rounded-xl font-bold hover:scale-105 transition-transform">Publicar</button>
+                </div>
+            </div>
+
+            <div id="feed-container" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <footer class="footer-brand pt-16 pb-8 px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-white/10 pb-12">
+            <div>
+                <h4 class="font-black text-2xl mb-4 uppercase">Cortinas Designer Ei</h4>
+                <p class="opacity-80 text-sm leading-relaxed">A transformar espaços através da elegância das persianas e cortinas personalizadas. Qualidade que se vê, perfeição que se sente.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex items-center gap-4">
+                    <i class="fa-solid fa-phone text-green-400"></i>
+                    <span>+258 846 827 774 / 87 682 7772</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <i class="fa-brands fa-instagram text-pink-400"></i>
+                    <span>@cortinas_designer_ei</span>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-location-dot text-red-400 mt-1"></i>
+                <span>Av. Guerra Popular N°1319, Maputo, Moçambique</span>
+            </div>
+        </div>
+        <div class="text-center text-[10px] opacity-40 tracking-[0.4em]">
+            &copy; BY KODYX.VIEW
+        </div>
+    </footer>
+
+    <script>
+        const SUPABASE_URL = 'https://mrgszeqztgczvqskumgo.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1yZ3N6ZXF6dGdjenZxc2t1bWdvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3NjAxMzQsImV4cCI6MjA4NjMzNjEzNH0.-wpJrXuOwYEl-bxtuoyid75knqSikZUwAyApQNie6M8';
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementBottom = reveals[i].getBoundingClientRect().bottom;
+                if (elementTop < windowHeight - 100 && elementBottom > 100) {
+                    reveals[i].classList.add("active");
+                } else {
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        let clicks = 0;
+        document.getElementById('secret-reset').onclick = () => {
+            clicks++;
+            if(clicks === 5) {
+                const btn = document.getElementById('upload-btn-container');
+                btn.style.display = (btn.style.display === 'none' || btn.style.display === '') ? 'block' : 'none';
+                clicks = 0;
+            }
+            setTimeout(() => { clicks = 0; }, 3000);
+        };
+
+        window.onload = loadContent;
+
+        async function loadContent() {
+            const { data: videoUrl } = _supabase.storage.from('media').getPublicUrl('hero_video');
+            if(videoUrl) document.getElementById('video-bg').src = videoUrl.publicUrl;
+            renderCircles();
+            renderFeeds();
+            reveal(); 
+        }
+
+        document.getElementById('videoInput').onchange = async (e) => {
+            const file = e.target.files[0];
+            if(file) {
+                await _supabase.storage.from('media').upload('hero_video', file, { upsert: true });
+                location.reload();
+            }
+        };
+
+        function toggleForm() { document.getElementById('dep-form').classList.toggle('hidden'); }
+        let currentRating = 5;
+
+        function setRating(val) {
+            currentRating = val;
+            const stars = document.querySelectorAll('#star-rank i');
+            stars.forEach((s, idx) => {
+                s.classList.toggle('text-yellow-500', idx < val);
+                s.classList.toggle('text-gray-300', idx >= val);
+            });
+        }
+
+        async function saveFeed() {
+            const name = document.getElementById('u-name').value;
+            const text = document.getElementById('u-text').value;
+            if(!name || !text) return alert("Preencha todos os campos!");
+            await _supabase.from('testimonials').insert([{ name, text, stars: currentRating }]);
+            location.reload();
+        }
+
+        async function renderFeeds() {
+            const container = document.getElementById('feed-container');
+            const { data } = await _supabase.from('testimonials').select('*').order('created_at', { ascending: false });
+            if(data) {
+                container.innerHTML = data.map(f => `
+                    <div class="glass p-6 rounded-3xl flex flex-col gap-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-zinc-200 rounded-full flex items-center justify-center text-gray-400">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">${f.name}</h4>
+                                <div class="text-[10px] text-yellow-500">${'★'.repeat(f.stars)}</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic">"${f.text}"</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function renderCircles() {
+            const row = document.getElementById('circle-gallery');
+            row.innerHTML = '';
+            for(let i=1; i<=15; i++) {
+                const item = document.createElement('div');
+                item.className = 'w-36 h-36 rounded-full glass flex-shrink-0 border-4 border-white shadow-xl cursor-pointer bg-cover bg-center overflow-hidden flex items-center justify-center hover:scale-105 transition-transform';
+                const { data: imgUrl } = _supabase.storage.from('media').getPublicUrl(`gallery/img_${i}`);
+                const img = new Image();
+                img.src = imgUrl.publicUrl;
+                img.onload = () => { item.style.backgroundImage = `url(${imgUrl.publicUrl})`; };
+                img.onerror = () => { item.innerHTML = `<i class="fa-solid fa-plus text-gray-300"></i>`; };
+                item.onclick = () => {
+                    const inp = document.createElement('input');
+                    inp.type = 'file'; inp.accept = 'image/*';
+                    inp.onchange = async e => {
+                        const file = e.target.files[0];
+                        if(file) {
+                            await _supabase.storage.from('media').upload(`gallery/img_${i}`, file, { upsert: true });
+                            location.reload();
+                        }
+                    };
+                    inp.click();
+                };
+                row.appendChild(item);
+            }
+        }
+    </script>
+</body>
+</html>
